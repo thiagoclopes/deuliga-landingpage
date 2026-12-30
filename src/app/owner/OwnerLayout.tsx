@@ -349,11 +349,11 @@ export function OwnerLayout({ children }: { children: ReactNode }) {
                 whileTap={{ scale: 0.98 }}
                 transition={APP_FAST}
                 onClick={() => openQuickModal('block')}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-brand-green/20 bg-white px-3 py-2 text-xs font-semibold text-brand-green transition-colors hover:border-brand-green hover:bg-brand-cream-soft sm:px-4 sm:py-2.5"
+                aria-label="Bloquear horário"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-brand-green/20 bg-white text-xs font-semibold text-brand-green transition-colors hover:border-brand-green hover:bg-brand-cream-soft sm:h-auto sm:w-auto sm:px-4 sm:py-2.5"
               >
-                <Lock className="h-3.5 w-3.5 text-brand-sage" />
+                <Lock className="h-4 w-4 text-brand-sage sm:h-3.5 sm:w-3.5" />
                 <span className="hidden sm:inline">Bloquear horário</span>
-                <span className="sm:hidden">Bloquear</span>
               </motion.button>
 
               <motion.button
