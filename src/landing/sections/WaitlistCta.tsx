@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Button } from '../ui/Button';
+import { Button } from '../../components/ui/Button';
 import {
   EASE_OUT_EXPO,
   SPRING_SNAPPY,

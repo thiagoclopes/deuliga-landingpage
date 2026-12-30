@@ -58,3 +58,22 @@ export const scaleIn: Variants = {
     },
   },
 };
+
+// Platform UI Motion — Fast & Functional
+export const APP_EASE = [0.2, 0, 0, 1] as const;
+
+export const APP_FAST = {
+  duration: 0.16,
+  ease: APP_EASE,
+} as const;
+
+export const APP_PANEL = {
+  duration: 0.22,
+  ease: APP_EASE,
+} as const;
+
+export const APP_SPRING_SNAPPY = {
+  type: 'spring',
+  stiffness: 450,
+  damping: 34,
+} as const;

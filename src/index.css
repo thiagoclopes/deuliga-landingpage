@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @theme {
   /* Paleta Oficial DeuLiga */
@@ -57,4 +58,68 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.12;
+}
+
+/* Leaflet custom price pills (Airbnb-style DeuLiga map markers) */
+.deuliga-map-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.deuliga-map-container .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(245, 241, 232, 0.85) !important;
+  color: rgba(32, 37, 34, 0.65) !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 8px;
+}
+
+.deuliga-map-container .leaflet-control-attribution a {
+  color: #123B2A !important;
+}
+
+.deuliga-price-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.deuliga-price-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #123B2A;
+  border: 1.5px solid rgba(18, 59, 42, 0.16);
+  box-shadow: 0 6px 18px -6px rgba(18, 59, 42, 0.35), 0 2px 6px rgba(18, 59, 42, 0.12);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.deuliga-price-pill:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: rgba(18, 59, 42, 0.35);
+}
+
+.deuliga-price-pill--active {
+  background: #F47A20;
+  color: #ffffff;
+  border-color: #F47A20;
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 10px 24px -6px rgba(244, 122, 32, 0.6), 0 0 0 4px rgba(244, 122, 32, 0.22);
+}
+
+.deuliga-price-pill--active:hover {
+  transform: translate(-50%, -50%) scale(1.1);
 }

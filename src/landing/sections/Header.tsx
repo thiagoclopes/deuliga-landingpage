@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { DeuLigaLogo } from '../ui/DeuLigaLogo';
-import { Button } from '../ui/Button';
+import { DeuLigaLogo } from '../../components/ui/DeuLigaLogo';
+import { Button } from '../../components/ui/Button';
 
 const NAV_LINKS = [
   { label: 'Como funciona', href: '#como-funciona' },
@@ -61,10 +61,10 @@ export function Header() {
 
         {/* Direita: CTAs desktop */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="secondary" size="sm" href="#beneficios">
+          <Button variant="secondary" size="sm" to="/painel">
             Sou dono de quadra
           </Button>
-          <Button variant="primary" size="sm" href="#lista-espera">
+          <Button variant="primary" size="sm" to="/explorar">
             Reservar Agora
           </Button>
         </div>
@@ -100,7 +100,7 @@ export function Header() {
             <Button
               variant="secondary"
               size="md"
-              href="#beneficios"
+              to="/painel"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full"
             >
@@ -109,7 +109,7 @@ export function Header() {
             <Button
               variant="primary"
               size="md"
-              href="#lista-espera"
+              to="/explorar"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full"
             >

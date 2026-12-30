@@ -1,6 +1,9 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { SPRING_SNAPPY } from '../../lib/motion';
+
+const MotionLink = motion.create(Link);
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost-light';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -15,14 +18,24 @@ interface BaseProps {
 type ButtonAsButton = BaseProps &
   Omit<HTMLMotionProps<'button'>, keyof BaseProps> & {
     href?: undefined;
+    to?: undefined;
   };
 
-type ButtonAsLink = BaseProps &
+type ButtonAsAnchor = BaseProps &
   Omit<HTMLMotionProps<'a'>, keyof BaseProps> & {
     href: string;
+    to?: undefined;
   };
 
-export type ButtonProps = ButtonAsButton | ButtonAsLink;
+type MotionLinkProps = ComponentProps<typeof MotionLink>;
+
+type ButtonAsLink = BaseProps &
+  Omit<MotionLinkProps, keyof BaseProps> & {
+    to: string;
+    href?: undefined;
+  };
+
+export type ButtonProps = ButtonAsButton | ButtonAsAnchor | ButtonAsLink;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
@@ -51,6 +64,21 @@ export function Button(props: ButtonProps) {
     sizeStyles[size],
     className,
   ].join(' ');
+
+  if ('to' in props && props.to !== undefined) {
+    const linkProps = rest as Omit<MotionLinkProps, keyof BaseProps>;
+    return (
+      <MotionLink
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.97 }}
+        transition={SPRING_SNAPPY}
+        className={classes}
+        {...linkProps}
+      >
+        {children}
+      </MotionLink>
+    );
+  }
 
   if ('href' in props && props.href !== undefined) {
     const anchorProps = rest as Omit<HTMLMotionProps<'a'>, keyof BaseProps>;

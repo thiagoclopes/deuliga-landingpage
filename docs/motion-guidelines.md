@@ -42,4 +42,28 @@
 ## 5. Demais Seções
 - **Como Funciona (`HowItWorks.tsx`):** Cards `01–03` em `fadeUp` com stagger (`0.12s`); linha tracejada de conexão animada em SVG (`pathLength: 0 → 1`); elevação sutil (`y: -4`) no hover.
 - **Para Jogadores / Donos (`AudienceBenefits.tsx`):** Toggle com `layoutId="audienceTab"` (`SPRING_SNAPPY`); troca de cards com `AnimatePresence mode="wait"`; indicador pulsante no badge `"SEM ESPERA"` e glow radial sutil no card escuro.
-- **Experiência no Celular (`MobileShowcase.tsx`):** Parallax
+- **Experiência no Celular (`MobileShowcase.tsx`):** Parallax suave no mockup ligado ao scroll (`useScroll` + `useTransform` de `32px` para `-24px`), pins interativos clicáveis com balão `"Livre hoje"` e métricas em stagger com `scaleIn`.
+- **Pré-lançamento (`WaitlistCta.tsx`):** Seletor de perfil com `layoutId="waitlistRole"`, confirmação via `AnimatePresence mode="wait"` e ícone de check SVG com `pathLength: 0 → 1`.
+
+## 6. Motion na Plataforma (`src/app/` — UI Funcional)
+Dentro das telas do sistema (Jogador e Dono de Quadra), o objetivo do movimento é **orientação espacial e feedback imediato**, nunca espetáculo visual.
+
+### Timings e Presets Exclusivos (`src/lib/motion.ts`)
+Não reutilizar `fadeUp` ou `SPRING_INTERACTIVE` da landing dentro de `src/app/`. Usar exclusivamente:
+- `APP_EASE = [0.2, 0, 0, 1] as const` (curva padrão de UI responsiva)
+- `APP_FAST = { duration: 0.16, ease: APP_EASE } as const` (hover, troca de estado de slot, tooltips, toasts)
+- `APP_PANEL = { duration: 0.22, ease: APP_EASE } as const` (modais, drawers, bottom sheets e troca de abas)
+- `APP_SPRING_SNAPPY = { type: "spring", stiffness: 450, damping: 34 } as const` (indicadores `layoutId` e feedback tátil)
+
+### O que USAR em `src/app/`
+- **`layoutId` com `APP_SPRING_SNAPPY`:** seletores de modalidade, datas, abas (`Lista | Mapa`, `Jogador | Dono`) e item ativo da sidebar.
+- **`AnimatePresence` (`APP_PANEL`):** abertura/fechamento de modais, drawers de reserva, popovers da agenda e toast de confirmação ("Convite copiado").
+- **Feedback tátil curto:** `whileTap={{ scale: 0.98 }}` em slots de horário e botões de ação.
+- **Deslocamentos mínimos:** qualquer entrada de card ou lista filtrada deve usar no máximo `y: 6 → 0` com `duration: 0.18`.
+- **Exceção pontual de destaque:** check SVG animado (`pathLength: 0 → 1`, `0.35s`) apenas na confirmação final da reserva.
+
+### O que é PROIBIDO em `src/app/`
+- **Zero `whileInView` / scroll reveal:** listas de arenas, grades de horário e KPIs devem aparecer imediatamente ao rolar, sem ficar invisíveis esperando gatilho de viewport.
+- **Zero parallax, tilt 3D (`rotateX`/`rotateY`) ou spotlight de mouse.**
+- **Zero stagger longo:** se houver stagger em filtros ou KPIs, limitar a `0.025s` por item (nunca ultrapassando `0.15s` no total).
+- **Zero loops contínuos em excesso:** manter pulso suave apenas no pin selecionado no mapa (se houver).

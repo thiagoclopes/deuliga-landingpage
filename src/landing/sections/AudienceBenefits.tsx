@@ -20,7 +20,7 @@ import {
   useReducedMotion,
   useSpring,
 } from 'motion/react';
-import { Button } from '../ui/Button';
+import { Button } from '../../components/ui/Button';
 import {
   EASE_OUT_EXPO,
   SPRING_SNAPPY,
@@ -195,10 +195,17 @@ function FeaturedBenefitCard({
             </>
           )}
         </div>
-        <Button variant="primary" size="sm" href="#lista-espera">
-          {isOwners ? 'Cadastrar minha arena' : 'Entrar na lista'}
-          <ArrowRight className="h-4 w-4" />
-        </Button>
+        {isOwners ? (
+          <Button variant="primary" size="sm" to="/painel">
+            Cadastrar minha arena
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        ) : (
+          <Button variant="primary" size="sm" href="#lista-espera">
+            Entrar na lista
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        )}
       </div>
     </article>
   );

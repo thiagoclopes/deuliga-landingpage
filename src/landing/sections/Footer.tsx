@@ -1,5 +1,5 @@
 import { Mail, MessageCircle } from 'lucide-react';
-import { DeuLigaLogo } from '../ui/DeuLigaLogo';
+import { DeuLigaLogo } from '../../components/ui/DeuLigaLogo';
 
 function InstagramIcon({ className = '' }: { className?: string }) {
   return (

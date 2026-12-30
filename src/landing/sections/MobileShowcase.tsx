@@ -8,9 +8,9 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { BrandPattern } from '../ui/BrandPattern';
-import { DeuLigaLogo } from '../ui/DeuLigaLogo';
-import { Button } from '../ui/Button';
+import { BrandPattern } from '../../components/ui/BrandPattern';
+import { DeuLigaLogo } from '../../components/ui/DeuLigaLogo';
+import { Button } from '../../components/ui/Button';
 import {
   EASE_OUT_EXPO,
   SPRING_INTERACTIVE,

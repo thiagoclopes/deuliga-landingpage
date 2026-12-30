@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { motion } from 'motion/react';
-import { BrandPattern } from '../ui/BrandPattern';
-import { Button } from '../ui/Button';
+import { BrandPattern } from '../../components/ui/BrandPattern';
+import { Button } from '../../components/ui/Button';
 import {
   InteractiveCourtHero,
   type SportModality,
@@ -73,11 +73,11 @@ export function Hero() {
               variants={fadeUp}
               className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5"
             >
-              <Button variant="primary" size="lg" href="#lista-espera">
+              <Button variant="primary" size="lg" to="/explorar">
                 Quero reservar
                 <ArrowRight className="h-4.5 w-4.5" />
               </Button>
-              <Button variant="secondary" size="lg" href="#beneficios">
+              <Button variant="secondary" size="lg" to="/painel">
                 Cadastrar minha arena
               </Button>
             </motion.div>
