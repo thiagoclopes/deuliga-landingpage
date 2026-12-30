@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Oficial DeuLiga */
+  --color-brand-green: #123B2A;
+  --color-brand-green-light: #1A4E39;
+  --color-brand-orange: #F47A20;
+  --color-brand-orange-hover: #DF6A14;
+  --color-brand-cream: #F5F1E8;
+  --color-brand-cream-soft: #EFE9DC;
+  --color-brand-ink: #202522;
+  --color-brand-sage: #9BAE9D;
+
+  /* Tipografia DeuLiga */
+  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Sombras */
+  --shadow-cta: 0 10px 25px -8px rgba(244, 122, 32, 0.45);
+  --shadow-card: 0 12px 32px -12px rgba(18, 59, 42, 0.12);
+  --shadow-phone: 0 28px 60px -18px rgba(8, 28, 20, 0.55);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-cream);
+    color: var(--color-brand-ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-brand-cream);
+    color: var(--color-brand-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.h1-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.85vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.h2-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
