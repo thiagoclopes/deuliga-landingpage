@@ -21,6 +21,7 @@
     "@radix-ui/react-dropdown-menu": "^2.3.3",
     "@radix-ui/react-popover": "^1.5.1",
     "@radix-ui/react-slider": "^1.7.3",
+    "@radix-ui/react-tooltip": "^1.5.3",
     "@tailwindcss/vite": "^4.3.5",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.97.0",

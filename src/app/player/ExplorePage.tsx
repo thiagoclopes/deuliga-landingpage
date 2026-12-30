@@ -220,7 +220,7 @@ export function ExplorePage() {
         <div
           role="tablist"
           aria-label="Filtrar por modalidade esportiva"
-          className="flex items-center gap-1 overflow-x-auto pb-1 sm:gap-2 sm:pb-0"
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto overflow-y-hidden sm:gap-2"
         >
           {CATEGORY_ITEMS.map((cat) => {
             const Icon = cat.icon;
@@ -235,7 +235,7 @@ export function ExplorePage() {
                   updateUrlParam('sport', cat.id === 'Todas' ? null : cat.id)
                 }
                 className={[
-                  'relative flex shrink-0 cursor-pointer flex-col items-center gap-1.5 px-3 py-2 text-xs font-semibold transition-colors sm:flex-row sm:gap-2 sm:px-3.5 sm:py-2.5',
+                  'relative flex shrink-0 cursor-pointer flex-col items-center gap-1.5 px-3 py-2.5 text-xs font-semibold transition-colors sm:flex-row sm:gap-2 sm:px-3.5 sm:py-2.5',
                   isSelected
                     ? 'text-brand-green'
                     : 'text-brand-ink/60 hover:text-brand-green',
@@ -252,7 +252,7 @@ export function ExplorePage() {
                   <motion.span
                     layoutId="playerSportFilter"
                     transition={APP_SPRING_SNAPPY}
-                    className="absolute inset-x-2 -bottom-0.5 h-[2.5px] rounded-full bg-brand-green"
+                    className="absolute inset-x-2 bottom-0 h-[2.5px] rounded-full bg-brand-green"
                     aria-hidden="true"
                   />
                 )}

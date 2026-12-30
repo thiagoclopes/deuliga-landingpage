@@ -21,6 +21,7 @@ import type {
   Booking,
   Court,
   CreateBookingInput,
+  UpdateCourtPatch,
 } from './types';
 
 const STORAGE_KEY = 'deuliga_demo_state_v2';
@@ -93,6 +94,7 @@ export interface DeuLigaContextValue {
   toggleFavorite: (arenaId: string) => void;
   addCourt: (arenaId: string, court: AddCourtInput) => Court;
   updateCourtPrice: (arenaId: string, courtId: string, pricePerHour: number) => void;
+  updateCourt: (arenaId: string, courtId: string, patch: UpdateCourtPatch) => void;
   setSelectedOwnerArenaId: (arenaId: string) => void;
   resetDemoData: () => void;
 }
@@ -229,6 +231,36 @@ export function DeuLigaProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const updateCourt = useCallback(
+    (arenaId: string, courtId: string, patch: UpdateCourtPatch) => {
+      setState((prev) => ({
+        ...prev,
+        arenas: prev.arenas.map((arena) => {
+          if (arena.id !== arenaId) return arena;
+          const nextCourts = arena.courts.map((court) => {
+            if (court.id !== courtId) return court;
+            const nextPrice =
+              patch.pricePerHour !== undefined
+                ? Math.max(0, Math.round(patch.pricePerHour))
+                : court.pricePerHour;
+            return {
+              ...court,
+              ...patch,
+              pricePerHour: nextPrice,
+            };
+          });
+          const sports = Array.from(new Set(nextCourts.map((c) => c.sport)));
+          return {
+            ...arena,
+            sports,
+            courts: nextCourts,
+          };
+        }),
+      }));
+    },
+    [],
+  );
+
   const setSelectedOwnerArenaId = useCallback((arenaId: string) => {
     setState((prev) => ({
       ...prev,
@@ -258,6 +290,7 @@ export function DeuLigaProvider({ children }: { children: ReactNode }) {
       toggleFavorite,
       addCourt,
       updateCourtPrice,
+      updateCourt,
       setSelectedOwnerArenaId,
       resetDemoData,
     }),
@@ -269,6 +302,7 @@ export function DeuLigaProvider({ children }: { children: ReactNode }) {
       toggleFavorite,
       addCourt,
       updateCourtPrice,
+      updateCourt,
       setSelectedOwnerArenaId,
       resetDemoData,
     ],

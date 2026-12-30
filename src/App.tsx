@@ -4,6 +4,7 @@ import { MotionConfig } from 'motion/react';
 import { DeuLigaProvider } from './data/DeuLigaContext';
 import { LandingPage } from './landing/LandingPage';
 import { AppShell } from './app/layout/AppShell';
+import { OwnerLayout } from './app/owner/OwnerLayout';
 import { ExplorePage } from './app/player/ExplorePage';
 import { ArenaDetailPage } from './app/player/ArenaDetailPage';
 import { MyBookingsPage } from './app/player/MyBookingsPage';
@@ -62,25 +63,25 @@ export default function App() {
             <Route
               path="/painel"
               element={
-                <AppShell>
+                <OwnerLayout>
                   <OwnerDashboardPage />
-                </AppShell>
+                </OwnerLayout>
               }
             />
             <Route
               path="/painel/agenda"
               element={
-                <AppShell>
+                <OwnerLayout>
                   <OwnerSchedulePage />
-                </AppShell>
+                </OwnerLayout>
               }
             />
             <Route
               path="/painel/quadras"
               element={
-                <AppShell>
+                <OwnerLayout>
                   <OwnerCourtsPage />
-                </AppShell>
+                </OwnerLayout>
               }
             />
 

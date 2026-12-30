@@ -19,6 +19,7 @@ export interface Court {
   surface: string;
   pricePerHour: number;
   covered: boolean;
+  status?: 'active' | 'maintenance';
 }
 
 export interface Arena {
@@ -65,7 +66,10 @@ export interface BlockedSlot {
   courtId: string;
   date: string; // YYYY-MM-DD
   timeSlot: string; // HH:mm
+  reason?: string;
 }
+
+export type UpdateCourtPatch = Partial<Omit<Court, 'id'>>;
 
 export interface CreateBookingInput {
   arenaId: string;

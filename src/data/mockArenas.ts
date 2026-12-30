@@ -469,12 +469,14 @@ export function createInitialBlockedSlots(): BlockedSlot[] {
       courtId: 'apc-soc-2',
       date: today,
       timeSlot: '16:00',
+      reason: 'Manutenção',
     },
     {
       arenaId: 'arena-parque-central',
       courtId: 'apc-fut-1',
       date: today,
       timeSlot: '14:00',
+      reason: 'Evento interno',
     },
     // Varia horários livres de Beach Club Sul (bloqueia 18:00 nas 3 quadras para mostrar 17:00, 19:00, 21:00)
     { arenaId: 'beach-club-sul', courtId: 'bcs-bt-1', date: today, timeSlot: '18:00' },
